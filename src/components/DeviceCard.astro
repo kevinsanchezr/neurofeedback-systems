@@ -1,0 +1,82 @@
+---
+interface Props {
+  nombre: string;
+  descripcion: string;
+  affiliateUrl: string;
+  infoUrl: string;
+  badge?: string;
+}
+const { nombre, descripcion, affiliateUrl, infoUrl, badge } = Astro.props;
+---
+
+<div class="glass glass-hover flex flex-col p-7 h-full">
+  <!-- Device visual placeholder -->
+  <div
+    class="mb-6 rounded-2xl flex items-center justify-center overflow-hidden"
+    style="height: 180px; background: linear-gradient(135deg, rgba(0,170,255,0.07), rgba(123,47,190,0.07));"
+    aria-hidden="true"
+  >
+    <svg width="72" height="72" viewBox="0 0 80 80" fill="none">
+      <ellipse cx="40" cy="35" rx="28" ry="22" stroke="url(#dg)" stroke-width="2.5" fill="none"/>
+      <circle cx="20" cy="38" r="5" fill="url(#dg)" opacity="0.7"/>
+      <circle cx="60" cy="38" r="5" fill="url(#dg)" opacity="0.7"/>
+      <path d="M14 55 L22 55 L26 45 L30 65 L34 50 L38 58 L42 50 L46 62 L50 48 L54 56 L58 55 L66 55"
+        stroke="url(#dg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <defs>
+        <linearGradient id="dg" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#00AAFF"/>
+          <stop offset="100%" stop-color="#7B2FBE"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  {badge && (
+    <span
+      class="chip mb-3 self-start text-[12px]"
+      style="background: rgba(0,170,255,0.07); border-color: rgba(0,170,255,0.20); font-size:11px; padding:3px 10px;"
+    >
+      {badge}
+    </span>
+  )}
+
+  <h3
+    class="text-[20px] font-700 text-[#080810] mb-2"
+    style="font-family: var(--font-display); font-weight: 700;"
+  >
+    {nombre}
+  </h3>
+
+  <p class="text-[14px] leading-relaxed text-[#565672] mb-6 flex-1" style="font-family: var(--font-body);">
+    {descripcion}
+  </p>
+
+  <div class="flex flex-col gap-3">
+    <a
+      href={affiliateUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-gradient inline-flex items-center justify-center gap-2 px-5 py-3 text-[14px]"
+      style="font-family: var(--font-display);"
+    >
+      Adquirir
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+    <a
+      href={infoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center justify-center gap-1 text-[13px] font-medium text-[#00AAFF] hover:text-[#7B2FBE] transition-colors"
+      style="font-family: var(--font-display);"
+    >
+      Ver especificaciones
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+---
+interface Props {
+  icon?: string;
+  title: string;
+  desc: string;
+  href?: string;
+  accent?: boolean;
+}
+const { icon, title, desc, href, accent = false } = Astro.props;
+---
+
+{href ? (
+  <a
+    href={href}
+    class={`glass glass-hover block p-8 no-underline ${accent ? 'ring-1 ring-[rgba(0,170,255,0.25)]' : ''}`}
+  >
+    {icon && (
+      <div
+        class="mb-5 w-12 h-12 rounded-2xl flex items-center justify-center"
+        style="background: linear-gradient(135deg, rgba(0,170,255,0.12), rgba(123,47,190,0.10));"
+        aria-hidden="true"
+        set:html={icon}
+      />
+    )}
+    <h3 class="text-[17px] font-600 text-[#080810] mb-2" style="font-family: var(--font-display); font-weight: 600;">
+      {title}
+    </h3>
+    <p class="text-[14px] leading-relaxed text-[#565672]" style="font-family: var(--font-body);">
+      {desc}
+    </p>
+  </a>
+) : (
+  <div
+    class={`glass glass-hover p-8 ${accent ? 'ring-1 ring-[rgba(0,170,255,0.25)]' : ''}`}
+  >
+    {icon && (
+      <div
+        class="mb-5 w-12 h-12 rounded-2xl flex items-center justify-center"
+        style="background: linear-gradient(135deg, rgba(0,170,255,0.12), rgba(123,47,190,0.10));"
+        aria-hidden="true"
+        set:html={icon}
+      />
+    )}
+    <h3 class="text-[17px] font-600 text-[#080810] mb-2" style="font-family: var(--font-display); font-weight: 600;">
+      {title}
+    </h3>
+    <p class="text-[14px] leading-relaxed text-[#565672]" style="font-family: var(--font-body);">
+      {desc}
+    </p>
+  </div>
+)}

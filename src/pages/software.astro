@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import GlassCard from '../components/GlassCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Footer from '../components/Footer.astro';
+
+const softwareList = [
+  {
+    title: 'NeuroFit PRO',
+    desc: 'Plataforma profesional de neurofeedback clínico. Incluye protocolos validados, gestión de pacientes, sesiones en tiempo real, exportación de reportes y seguimiento longitudinal del progreso terapéutico.',
+    href: 'https://brainbit.com/software-solutions/neurofit-pro/',
+    features: ['Protocolos clínicos validados', 'Gestión de pacientes', 'Reportes PDF exportables', 'Historial de sesiones', 'Compatible Windows/Mac'],
+    badge: 'Profesional',
+  },
+  {
+    title: 'NeuroREC',
+    desc: 'Software de grabación y análisis EEG para investigación clínica y laboratorio. Visualización espectral en tiempo real, análisis QEEG y exportación a formatos estándar internacionales (EDF, BDF, CSV).',
+    href: 'https://brainbit.com/software-solutions/neurorec/',
+    features: ['Análisis QEEG', 'Exportación EDF/BDF/CSV', 'Visualización espectral', 'Marcadores de eventos', 'API para investigadores'],
+    badge: 'Investigación',
+  },
+  {
+    title: 'BrainBit Neurofeedback App',
+    desc: 'Aplicación móvil para sesiones de neurofeedback guiadas. Diseñada para uso autónomo o supervisado. Compatible con iOS y Android. Interfaz intuitiva para pacientes y profesionales.',
+    href: 'https://brainbit.com/software-solutions/neurofeedback-app/',
+    features: ['iOS y Android', 'Sesiones guiadas', 'Progreso visual', 'Notificaciones de sesión', 'Sincronización en nube'],
+    badge: 'Móvil',
+  },
+];
+---
+
+<BaseLayout
+  title="Software de Neurofeedback BrainBit — neurofeedback.systems"
+  description="NeuroFit PRO, NeuroREC y BrainBit App. Software profesional de neurofeedback para clínicos, investigadores y profesionales de salud hispanohablantes."
+>
+  <Navbar />
+
+  <main style="padding-top:72px;">
+    <section class="section-pad hero-mesh" aria-labelledby="sw-page-heading">
+      <div class="container text-center max-w-[700px] mx-auto">
+        <h1 id="sw-page-heading" class="text-[clamp(36px,5vw,52px)] font-700 text-[#080810] mb-5" style="font-family:var(--font-display);font-weight:700;">
+          Software <span class="gradient-text">Integrado</span>
+        </h1>
+        <p class="text-[18px] text-[#565672] leading-relaxed" style="font-family:var(--font-body);">
+          Ecosistema completo de software para adquisición EEG, neurofeedback clínico y análisis de investigación.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad" aria-label="Catálogo de software">
+      <div class="container">
+        <div class="flex flex-col gap-8">
+          {softwareList.map((sw, i) => (
+            <div class="glass glass-hover p-8 md:p-10 reveal" style={`transition-delay:${i*80}ms`}>
+              <div class="flex flex-wrap items-start gap-6">
+                <div class="flex-1 min-w-[280px]">
+                  <div class="flex items-center gap-3 mb-4">
+                    <span class="chip text-[11px]" style="background:rgba(0,170,255,0.07);border-color:rgba(0,170,255,0.25);padding:3px 12px;">{sw.badge}</span>
+                  </div>
+                  <h2 class="text-[26px] font-700 text-[#080810] mb-3" style="font-family:var(--font-display);font-weight:700;">{sw.title}</h2>
+                  <p class="text-[15px] text-[#565672] leading-relaxed mb-6" style="font-family:var(--font-body);">{sw.desc}</p>
+                  <a href={sw.href} target="_blank" rel="noopener noreferrer" class="btn-gradient inline-flex items-center gap-2 px-6 py-3 text-[14px]" style="font-family:var(--font-display);">
+                    Ver Software
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+                <div class="w-full md:w-auto md:min-w-[240px]">
+                  <p class="text-[12px] font-700 text-[#565672] uppercase tracking-wider mb-3" style="font-family:var(--font-display);font-weight:700;">Características</p>
+                  <ul class="flex flex-col gap-2 list-none m-0 p-0">
+                    {sw.features.map((feat) => (
+                      <li class="flex items-center gap-2 text-[14px] text-[#565672]" style="font-family:var(--font-body);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00AAFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        {feat}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CTABanner />
+  </main>
+
+  <Footer />
+</BaseLayout>

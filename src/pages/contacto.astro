@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? 'contacto@neurofeedback.systems';
+const instagram = import.meta.env.PUBLIC_INSTAGRAM ?? 'https://instagram.com/neurofeedback.systems';
+---
+
+<BaseLayout
+  title="Contacto — neurofeedback.systems"
+  description="Contacta con nuestro equipo de asesores clínicos. Soporte técnico en español para profesionales de salud que trabajan con dispositivos BrainBit."
+>
+  <Navbar />
+
+  <main style="padding-top:72px;">
+    <section class="section-pad hero-mesh" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="max-w-[560px] mx-auto text-center mb-12">
+          <h1 id="contact-heading" class="text-[clamp(36px,5vw,52px)] font-700 text-[#080810] mb-5" style="font-family:var(--font-display);font-weight:700;">
+            Hablemos de tu <span class="gradient-text">Práctica Clínica</span>
+          </h1>
+          <p class="text-[17px] text-[#565672] leading-relaxed" style="font-family:var(--font-body);">
+            Nuestro equipo de asesores clínicos está disponible para orientarte en la integración del neurofeedback en tu consulta.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-[960px] mx-auto">
+          <!-- Contact form -->
+          <div class="glass p-8">
+            <h2 class="text-[22px] font-700 text-[#080810] mb-6" style="font-family:var(--font-display);font-weight:700;">Envíanos un Mensaje</h2>
+            <form
+              action="https://formspree.io/f/REPLACE_FORMSPREE_ID"
+              method="POST"
+              class="flex flex-col gap-5"
+              aria-label="Formulario de contacto"
+            >
+              <div>
+                <label for="nombre" class="block text-[13px] font-600 text-[#080810] mb-2" style="font-family:var(--font-display);font-weight:600;">
+                  Nombre completo <span aria-hidden="true" style="color:#00AAFF;">*</span>
+                </label>
+                <input
+                  id="nombre"
+                  name="nombre"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Dr. García López"
+                  class="w-full px-4 py-3 rounded-xl text-[15px] text-[#080810] placeholder:text-[#ABABBC]"
+                  style="background:rgba(255,255,255,0.80);border:1px solid rgba(0,0,0,0.10);font-family:var(--font-body);outline:none;transition:border-color 0.2s;"
+                  aria-required="true"
+                />
+              </div>
+
+              <div>
+                <label for="email" class="block text-[13px] font-600 text-[#080810] mb-2" style="font-family:var(--font-display);font-weight:600;">
+                  Email profesional <span aria-hidden="true" style="color:#00AAFF;">*</span>
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="dr.garcia@clinica.com"
+                  class="w-full px-4 py-3 rounded-xl text-[15px] text-[#080810] placeholder:text-[#ABABBC]"
+                  style="background:rgba(255,255,255,0.80);border:1px solid rgba(0,0,0,0.10);font-family:var(--font-body);outline:none;transition:border-color 0.2s;"
+                  aria-required="true"
+                />
+              </div>
+
+              <div>
+                <label for="profesion" class="block text-[13px] font-600 text-[#080810] mb-2" style="font-family:var(--font-display);font-weight:600;">
+                  Profesión
+                </label>
+                <select
+                  id="profesion"
+                  name="profesion"
+                  class="w-full px-4 py-3 rounded-xl text-[15px] text-[#080810]"
+                  style="background:rgba(255,255,255,0.80);border:1px solid rgba(0,0,0,0.10);font-family:var(--font-body);outline:none;"
+                >
+                  <option value="">Selecciona tu especialidad</option>
+                  <option>Psicólogo/a Clínico/a</option>
+                  <option>Neurólogo/a</option>
+                  <option>Psiquiatra</option>
+                  <option>Terapeuta Ocupacional</option>
+                  <option>Neuropsicólogo/a</option>
+                  <option>Coach de Rendimiento</option>
+                  <option>Investigador/a</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="mensaje" class="block text-[13px] font-600 text-[#080810] mb-2" style="font-family:var(--font-display);font-weight:600;">
+                  Mensaje <span aria-hidden="true" style="color:#00AAFF;">*</span>
+                </label>
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  required
+                  rows="4"
+                  placeholder="Cuéntanos sobre tu práctica y cómo podemos ayudarte..."
+                  class="w-full px-4 py-3 rounded-xl text-[15px] text-[#080810] placeholder:text-[#ABABBC] resize-y"
+                  style="background:rgba(255,255,255,0.80);border:1px solid rgba(0,0,0,0.10);font-family:var(--font-body);outline:none;"
+                  aria-required="true"
+                ></textarea>
+              </div>
+
+              <input type="hidden" name="_subject" value="Consulta desde neurofeedback.systems" />
+              <input type="text" name="_gotcha" class="hidden" aria-hidden="true" />
+
+              <button
+                type="submit"
+                class="btn-gradient px-7 py-3.5 text-[15px] w-full"
+                style="font-family:var(--font-display);"
+              >
+                Enviar Mensaje
+              </button>
+
+              <p class="text-[12px] text-[#565672] text-center" style="font-family:var(--font-body);">
+                Respondemos en menos de 24 horas hábiles
+              </p>
+            </form>
+          </div>
+
+          <!-- Contact info -->
+          <div class="flex flex-col gap-5">
+            <div class="glass p-6">
+              <h3 class="text-[17px] font-700 text-[#080810] mb-4" style="font-family:var(--font-display);font-weight:700;">Información de Contacto</h3>
+              <div class="flex flex-col gap-4">
+                <a href={`mailto:${email}`} class="flex items-center gap-3 text-[14px] text-[#565672] hover:text-[#00AAFF] transition-colors" style="font-family:var(--font-body);">
+                  <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(0,170,255,0.10),rgba(123,47,190,0.08));display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00AAFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </div>
+                  {email}
+                </a>
+                <a href={instagram} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-[14px] text-[#565672] hover:text-[#00AAFF] transition-colors" style="font-family:var(--font-body);">
+                  <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(0,170,255,0.10),rgba(123,47,190,0.08));display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7B2FBE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  </div>
+                  @neurofeedback.systems
+                </a>
+              </div>
+            </div>
+
+            <div class="glass p-6">
+              <h3 class="text-[17px] font-700 text-[#080810] mb-3" style="font-family:var(--font-display);font-weight:700;">¿Sobre qué podemos asesorarte?</h3>
+              <ul class="flex flex-col gap-2.5 list-none m-0 p-0">
+                {[
+                  'Selección del dispositivo EEG adecuado',
+                  'Integración en tu flujo de trabajo clínico',
+                  'Protocolos para patologías específicas',
+                  'Formación y capacitación técnica',
+                  'Logística y envío internacional',
+                ].map((item) => (
+                  <li class="flex items-center gap-2 text-[14px] text-[#565672]" style="font-family:var(--font-body);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00AAFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="glass p-6" style="background:linear-gradient(135deg,rgba(0,170,255,0.06),rgba(123,47,190,0.05));">
+              <p class="text-[13px] text-[#565672] leading-relaxed" style="font-family:var(--font-body);">
+                <strong class="text-[#080810]">Aviso:</strong> neurofeedback.systems es un canal distribuidor autorizado de BrainBit para profesionales de salud en Latinoamérica y España. Toda la información proporcionada es de carácter educativo y técnico.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

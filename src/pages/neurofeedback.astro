@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import GlassCard from '../components/GlassCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Footer from '../components/Footer.astro';
+
+const waveTypes = [
+  { name: 'Delta', hz: '0.5–4 Hz', desc: 'Sueño profundo, recuperación. Predomina en estados de sueño sin sueños.', color: '#7B2FBE' },
+  { name: 'Theta', hz: '4–8 Hz', desc: 'Creatividad, meditación, sueño ligero. Vinculado a estados de ensoñación y aprendizaje.', color: '#5B5BD6' },
+  { name: 'Alpha', hz: '8–13 Hz', desc: 'Relajación alerta. Predomina cuando estás en calma con ojos cerrados.', color: '#00AAFF' },
+  { name: 'Beta', hz: '13–30 Hz', desc: 'Pensamiento activo, concentración, alerta. Estado normal de vigilia enfocada.', color: '#00C4A7' },
+  { name: 'Gamma', hz: '30–100 Hz', desc: 'Procesamiento cognitivo de alto nivel. Integración de información entre regiones cerebrales.', color: '#F97316' },
+];
+
+const protocols = [
+  { title: 'Entrenamiento de Inhibición SMR', desc: 'Aumenta el ritmo sensoriomotor (12–15 Hz) para mejorar la atención y reducir la hiperactividad.' },
+  { title: 'Neurofeedback Alfa/Theta', desc: 'Trabaja en la transición entre estados alfa y theta para reducción de estrés y trauma.' },
+  { title: 'Entrenamiento Beta', desc: 'Potencia las ondas beta en la corteza prefrontal para mejorar el enfoque sostenido.' },
+  { title: 'Coherencia EEG', desc: 'Mejora la sincronía entre áreas cerebrales para optimizar la comunicación neural.' },
+  { title: 'LORETA Neurofeedback', desc: 'Entrenamiento en fuentes profundas de actividad EEG para protocolos avanzados.' },
+  { title: 'Neurofeedback en Tiempo Real', desc: 'Feedback inmediato con latencia < 50ms para máxima eficacia en el condicionamiento operante.' },
+];
+---
+
+<BaseLayout
+  title="¿Qué es el Neurofeedback? — neurofeedback.systems"
+  description="Guía completa sobre neurofeedback clínico: fundamentos EEG, tipos de ondas cerebrales, protocolos y aplicaciones para profesionales de salud."
+>
+  <Navbar />
+
+  <main style="padding-top:72px;">
+    <!-- Header -->
+    <section class="section-pad hero-mesh" aria-labelledby="nf-page-heading">
+      <div class="container max-w-[780px]">
+        <span class="chip mb-5" style="background:rgba(0,170,255,0.07);border-color:rgba(0,170,255,0.20);">Guía Clínica</span>
+        <h1 id="nf-page-heading" class="text-[clamp(36px,5vw,56px)] font-700 text-[#080810] mb-5 mt-4" style="font-family:var(--font-display);font-weight:700;">
+          Neurofeedback: <span class="gradient-text">Fundamentos y Práctica Clínica</span>
+        </h1>
+        <p class="text-[18px] text-[#565672] leading-relaxed" style="font-family:var(--font-body);">
+          El neurofeedback es una técnica de biorretroalimentación que utiliza el electroencefalograma (EEG)
+          para entrenar la actividad cerebral en tiempo real. Mediante condicionamiento operante, los pacientes
+          aprenden a modular sus propios patrones de ondas cerebrales.
+        </p>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="section-pad" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="reveal mb-12">
+          <h2 id="how-heading" class="text-[clamp(26px,3.5vw,36px)] font-700 text-[#080810] mb-4" style="font-family:var(--font-display);font-weight:700;">
+            ¿Cómo Funciona?
+          </h2>
+          <p class="text-[16px] text-[#565672] max-w-[700px] leading-relaxed" style="font-family:var(--font-body);">
+            El proceso sigue un ciclo continuo de retroalimentación. Los electrodos del dispositivo EEG capturan
+            la actividad eléctrica cerebral, que es procesada y analizada en tiempo real para generar feedback
+            sensorial condicionado.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            { n: '01', title: 'Adquisición', desc: 'Los electrodos EEG registran la actividad eléctrica con resolución temporal de milisegundos.' },
+            { n: '02', title: 'Procesamiento', desc: 'El software extrae parámetros de ondas cerebrales mediante análisis espectral (FFT).' },
+            { n: '03', title: 'Comparación', desc: 'Se compara la actividad actual con el umbral objetivo del protocolo clínico.' },
+            { n: '04', title: 'Feedback', desc: 'Se emite señal visual o auditiva cuando el cerebro alcanza el estado objetivo.' },
+          ].map((step, i) => (
+            <div class="glass glass-hover p-6 reveal" style={`transition-delay:${i*80}ms`}>
+              <span class="gradient-text text-[32px] font-700 block mb-3" style="font-family:var(--font-display);font-weight:700;">{step.n}</span>
+              <h3 class="text-[16px] font-600 text-[#080810] mb-2" style="font-family:var(--font-display);font-weight:600;">{step.title}</h3>
+              <p class="text-[13px] text-[#565672] leading-relaxed" style="font-family:var(--font-body);">{step.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Ondas cerebrales -->
+    <section class="section-pad" style="background:#F4F6FA;" aria-labelledby="waves-heading">
+      <div class="container">
+        <div class="text-center mb-12 reveal">
+          <h2 id="waves-heading" class="text-[clamp(26px,3.5vw,36px)] font-700 text-[#080810] mb-4" style="font-family:var(--font-display);font-weight:700;">
+            Tipos de <span class="gradient-text">Ondas Cerebrales</span>
+          </h2>
+        </div>
+        <div class="flex flex-col gap-4">
+          {waveTypes.map((wave, i) => (
+            <div class="glass glass-hover flex items-start gap-5 p-6 reveal" style={`transition-delay:${i*60}ms`}>
+              <div style={`min-width:72px; height:40px; display:flex; align-items:center; justify-content:center; background:${wave.color}15; border-radius:10px; border:1px solid ${wave.color}30;`}>
+                <span style={`font-family:var(--font-display);font-weight:700;font-size:15px;color:${wave.color};`}>{wave.name}</span>
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center gap-3 mb-1">
+                  <span class="text-[15px] font-600 text-[#080810]" style="font-family:var(--font-display);font-weight:600;">{wave.name}</span>
+                  <span class="chip text-[11px]" style={`background:${wave.color}10;border-color:${wave.color}30;padding:2px 10px;`}>{wave.hz}</span>
+                </div>
+                <p class="text-[14px] text-[#565672]" style="font-family:var(--font-body);">{wave.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Protocolos -->
+    <section class="section-pad" aria-labelledby="protocols-heading">
+      <div class="container">
+        <div class="text-center mb-12 reveal">
+          <h2 id="protocols-heading" class="text-[clamp(26px,3.5vw,36px)] font-700 text-[#080810] mb-4" style="font-family:var(--font-display);font-weight:700;">Protocolos Clínicos Disponibles</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {protocols.map((p, i) => (
+            <div class="reveal" style={`transition-delay:${i*60}ms`}>
+              <GlassCard title={p.title} desc={p.desc} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CTABanner />
+  </main>
+
+  <Footer />
+</BaseLayout>

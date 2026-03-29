@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import DeviceCard from '../components/DeviceCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Footer from '../components/Footer.astro';
+
+const affiliateHeadband = import.meta.env.PUBLIC_AFFILIATE_HEADBAND;
+const affiliateFlex = import.meta.env.PUBLIC_AFFILIATE_FLEX;
+const affiliateMindo = import.meta.env.PUBLIC_AFFILIATE_MINDO;
+
+const devices = [
+  { nombre: 'BrainBit Headband', descripcion: 'Diadema EEG de 4 canales con electrodos secos. Conectividad Bluetooth 5.0. Batería de hasta 5 horas. Ideal para sesiones de neurofeedback clínico y aplicaciones de bienestar y rendimiento cognitivo.', affiliateUrl: affiliateHeadband, infoUrl: 'https://brainbit.com/hardware-solutions/brainbit-headband/', badge: 'Más popular' },
+  { nombre: 'BrainBit Flex', descripcion: 'EEG flexible con electrodos reposicionables. Permite personalización de ubicación de electrodos para protocolos clínicos específicos. Máxima adaptabilidad anatómica para diferentes tipos de cabeza.', affiliateUrl: affiliateFlex, infoUrl: 'https://brainbit.com/hardware-solutions/brainbit-flex/', badge: 'Clínico' },
+  { nombre: 'MINDO Headband', descripcion: 'Solución EEG accesible y portátil de 4 canales. Diseñada para centros de bienestar, consultorios y programas de entrenamiento grupal. Fácil de usar sin formación técnica avanzada.', affiliateUrl: affiliateMindo, infoUrl: 'https://brainbit.com/hardware-solutions/mindo-headband/', badge: 'Accesible' },
+];
+---
+
+<BaseLayout
+  title="Dispositivos EEG BrainBit — neurofeedback.systems"
+  description="Catálogo de dispositivos EEG BrainBit para profesionales de salud. BrainBit Headband, Flex y MINDO. Distribuidor autorizado para Latinoamérica y España."
+>
+  <Navbar />
+
+  <main style="padding-top: 72px;">
+    <!-- Header -->
+    <section class="section-pad hero-mesh" aria-labelledby="devices-page-heading">
+      <div class="container text-center">
+        <span class="chip mb-5" style="background:rgba(123,47,190,0.07);border-color:rgba(123,47,190,0.20);">
+          powered by BrainBit · Distribuidor Autorizado
+        </span>
+        <h1
+          id="devices-page-heading"
+          class="text-[clamp(36px,5vw,56px)] font-700 text-[#080810] mb-5 mt-4"
+          style="font-family:var(--font-display);font-weight:700;"
+        >
+          Dispositivos <span class="gradient-text">EEG BrainBit</span>
+        </h1>
+        <p class="text-[18px] text-[#565672] max-w-[580px] mx-auto leading-relaxed" style="font-family:var(--font-body);">
+          Hardware EEG certificado CE y FCC. Tecnología de electrodos secos sin gel para uso clínico cómodo y reproducible.
+        </p>
+      </div>
+    </section>
+
+    <!-- Devices grid -->
+    <section class="section-pad" aria-label="Catálogo de dispositivos">
+      <div class="container">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {devices.map((device, i) => (
+            <div class="reveal" style={`transition-delay:${i*80}ms`}>
+              <DeviceCard nombre={device.nombre} descripcion={device.descripcion} affiliateUrl={device.affiliateUrl} infoUrl={device.infoUrl} badge={device.badge} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison table -->
+    <section class="section-pad" style="background:#F4F6FA;" aria-labelledby="compare-heading">
+      <div class="container">
+        <h2 id="compare-heading" class="text-[28px] font-700 text-[#080810] mb-8 text-center reveal" style="font-family:var(--font-display);font-weight:700;">Comparación de Dispositivos</h2>
+        <div class="glass overflow-hidden reveal">
+          <div class="overflow-x-auto">
+            <table class="w-full" style="font-family:var(--font-body);">
+              <thead>
+                <tr style="border-bottom:1px solid rgba(0,0,0,0.06);">
+                  <th class="text-left p-5 text-[13px] font-700 text-[#080810]" style="font-family:var(--font-display);font-weight:700;">Característica</th>
+                  <th class="text-center p-5 text-[13px] font-700 text-[#00AAFF]" style="font-family:var(--font-display);font-weight:700;">Headband</th>
+                  <th class="text-center p-5 text-[13px] font-700 text-[#7B2FBE]" style="font-family:var(--font-display);font-weight:700;">Flex</th>
+                  <th class="text-center p-5 text-[13px] font-700 text-[#565672]" style="font-family:var(--font-display);font-weight:700;">MINDO</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['Canales EEG', '4', '4+', '4'],
+                  ['Electrodos', 'Secos', 'Reposicionables', 'Secos'],
+                  ['Conectividad', 'Bluetooth 5.0', 'Bluetooth 5.0', 'Bluetooth'],
+                  ['Certificación', 'CE, FCC', 'CE, FCC', 'CE, FCC'],
+                  ['Perfil de uso', 'Clínico / Bienestar', 'Investigación / Clínico', 'Bienestar / Grupal'],
+                ].map(([feat, h, f, m]) => (
+                  <tr style="border-bottom:1px solid rgba(0,0,0,0.04);">
+                    <td class="p-5 text-[14px] text-[#565672]">{feat}</td>
+                    <td class="p-5 text-[14px] text-[#080810] text-center">{h}</td>
+                    <td class="p-5 text-[14px] text-[#080810] text-center">{f}</td>
+                    <td class="p-5 text-[14px] text-[#080810] text-center">{m}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CTABanner />
+  </main>
+
+  <Footer />
+</BaseLayout>

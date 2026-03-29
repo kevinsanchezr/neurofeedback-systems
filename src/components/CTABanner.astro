@@ -1,0 +1,49 @@
+---
+const affiliateUrl = import.meta.env.PUBLIC_AFFILIATE_URL_BASE;
+---
+
+<section class="section-pad reveal" aria-labelledby="cta-heading">
+  <div class="container">
+    <div
+      class="rounded-[32px] px-8 py-16 md:px-16 text-center relative overflow-hidden"
+      style="background: var(--gradient-brand);"
+    >
+      <!-- Decorative overlay -->
+      <div
+        aria-hidden="true"
+        style="position:absolute; inset:0; background: radial-gradient(ellipse 60% 80% at 30% 40%, rgba(255,255,255,0.12) 0%, transparent 60%); pointer-events:none;"
+      ></div>
+
+      <div class="relative z-10">
+        <h2
+          id="cta-heading"
+          class="text-[clamp(28px,4vw,44px)] font-700 text-white mb-4 leading-tight"
+          style="font-family: var(--font-display); font-weight: 700;"
+        >
+          Lleva el Neurofeedback a tu Práctica Clínica
+        </h2>
+        <p class="text-[17px] text-white/80 mb-10 max-w-[560px] mx-auto" style="font-family: var(--font-body);">
+          Soporte técnico en español · Asesoría de implementación · Distribución autorizada
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a
+            href={affiliateUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline-white inline-flex items-center gap-2 px-8 py-3.5 text-[15px]"
+            style="font-family: var(--font-display); background: rgba(255,255,255,0.95); color: #080810; border: none;"
+          >
+            Ver Todos los Dispositivos
+          </a>
+          <a
+            href="/contacto"
+            class="btn-outline-white inline-flex items-center gap-2 px-8 py-3.5 text-[15px]"
+            style="font-family: var(--font-display);"
+          >
+            Contactar Asesor
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
