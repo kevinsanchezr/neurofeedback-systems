@@ -1,0 +1,61 @@
+---
+/**
+ * BrandLogo — fuente única del logo de la marca.
+ * Usa /logo.svg (el archivo vectorial oficial).
+ *
+ * Props:
+ *   size        — tamaño del icono en px (default: 40)
+ *   showText    — mostrar nombre + badge (default: true)
+ *   textSize    — tamaño del nombre en px (default: 17)
+ *   badge       — texto bajo el nombre (default: 'powered by BrainBit')
+ *   inverted    — texto en blanco (para fondos oscuros/gradiente)
+ */
+interface Props {
+  size?: number;
+  showText?: boolean;
+  textSize?: number;
+  badge?: string;
+  inverted?: boolean;
+  class?: string;
+}
+
+const {
+  size = 40,
+  showText = true,
+  textSize = 17,
+  badge = 'powered by BrainBit',
+  inverted = false,
+  class: className = '',
+} = Astro.props;
+
+const nameColor = inverted ? '#fff' : '#080810';
+const badgeColor = inverted ? 'rgba(255,255,255,0.65)' : '#565672';
+---
+
+<div class={`flex items-center gap-3 ${className}`}>
+  <img
+    src="/logo.svg"
+    alt="neurofeedback.systems logo"
+    width={size}
+    height={size}
+    style={`width:${size}px; height:${size}px; object-fit:contain; flex-shrink:0;`}
+    loading="eager"
+    decoding="async"
+  />
+  {showText && (
+    <div class="flex flex-col leading-none">
+      <span
+        style={`font-family:var(--font-display); font-weight:700; font-size:${textSize}px; color:${nameColor}; letter-spacing:-0.02em; line-height:1.2;`}
+      >
+        neurofeedback.systems
+      </span>
+      {badge && (
+        <span
+          style={`font-size:11px; color:${badgeColor}; font-weight:500; letter-spacing:0.03em; margin-top:2px;`}
+        >
+          {badge}
+        </span>
+      )}
+    </div>
+  )}
+</div>
