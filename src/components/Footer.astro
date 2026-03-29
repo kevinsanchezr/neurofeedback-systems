@@ -20,32 +20,28 @@ const navLinks = [
 >
   <h2 id="footer-heading" class="sr-only">Pie de página</h2>
 
-  <div class="container py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+  <div class="container py-14">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
 
       <!-- Col 1: Logo + desc -->
-      <div class="lg:col-span-1">
-        <a href="/" class="mb-4 inline-block" aria-label="neurofeedback.systems — Inicio">
-          <BrandLogo size={36} textSize={15} badge="Distribuidor Autorizado BrainBit" />
+      <div>
+        <a href="/" class="mb-4 inline-block" aria-label="Neurofeedback Systems — Inicio">
+          <BrandLogo size={36} textSize={15} />
         </a>
-        <p class="text-[13px] leading-relaxed text-[#565672] max-w-[240px]" style="font-family: var(--font-body);">
+        <p class="text-[13px] leading-relaxed text-[#565672] max-w-[260px]" style="font-family:var(--font-body);">
           Portal especializado en español para profesionales de salud que integran neurofeedback en su práctica clínica.
         </p>
       </div>
 
       <!-- Col 2: Navegación -->
       <div>
-        <h3 class="text-[13px] font-700 text-[#080810] uppercase tracking-widest mb-4" style="font-family: var(--font-display); font-weight: 700;">
-          Navegación
+        <h3 class="text-[12px] font-700 text-[#080810] uppercase tracking-widest mb-4" style="font-family:var(--font-display);font-weight:700;">
+          Páginas
         </h3>
         <ul class="flex flex-col gap-2.5 list-none m-0 p-0">
           {navLinks.map((link) => (
             <li>
-              <a
-                href={link.href}
-                class="text-[14px] text-[#565672] hover:text-[#00AAFF] transition-colors"
-                style="font-family: var(--font-body);"
-              >
+              <a href={link.href} class="text-[14px] text-[#565672] hover:text-[#00AAFF] transition-colors" style="font-family:var(--font-body);">
                 {link.label}
               </a>
             </li>
@@ -55,75 +51,42 @@ const navLinks = [
 
       <!-- Col 3: Contacto -->
       <div>
-        <h3 class="text-[13px] font-700 text-[#080810] uppercase tracking-widest mb-4" style="font-family: var(--font-display); font-weight: 700;">
+        <h3 class="text-[12px] font-700 text-[#080810] uppercase tracking-widest mb-4" style="font-family:var(--font-display);font-weight:700;">
           Contacto
         </h3>
         <ul class="flex flex-col gap-3 list-none m-0 p-0">
           <li>
-            <a
-              href={instagram}
-              target="_blank"
-              rel="noopener noreferrer"
+            <a href={instagram} target="_blank" rel="noopener noreferrer"
               class="flex items-center gap-2 text-[14px] text-[#565672] hover:text-[#00AAFF] transition-colors"
-              style="font-family: var(--font-body);"
-            >
+              style="font-family:var(--font-body);">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
               </svg>
               @neurofeedback.systems
             </a>
           </li>
           <li>
-            <a
-              href={`mailto:${email}`}
+            <a href={`mailto:${email}`}
               class="flex items-center gap-2 text-[14px] text-[#565672] hover:text-[#00AAFF] transition-colors"
-              style="font-family: var(--font-body);"
-            >
+              style="font-family:var(--font-body);">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
               </svg>
               {email}
             </a>
           </li>
         </ul>
       </div>
-
-      <!-- Col 4: BrainBit Official -->
-      <div>
-        <h3 class="text-[13px] font-700 text-[#080810] uppercase tracking-widest mb-4" style="font-family: var(--font-display); font-weight: 700;">
-          BrainBit Oficial
-        </h3>
-        <p class="text-[13px] text-[#565672] mb-3" style="font-family: var(--font-body);">
-          neurofeedback.systems es canal distribuidor oficial de los productos BrainBit.
-        </p>
-        <a
-          href="https://brainbit.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#00AAFF] hover:text-[#7B2FBE] transition-colors"
-          style="font-family: var(--font-display);"
-        >
-          brainbit.com
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-            <polyline points="15 3 21 3 21 9"/>
-            <line x1="10" y1="14" x2="21" y2="3"/>
-          </svg>
-        </a>
-      </div>
     </div>
 
     <!-- Disclaimer + copyright -->
-    <div class="mt-12 pt-6" style="border-top: 1px solid rgba(0,0,0,0.07);">
-      <p class="text-[12px] text-[#565672] mb-3 max-w-[700px]" style="font-family: var(--font-body);">
-        <strong>Aviso:</strong> Contenido educativo dirigido exclusivamente a profesionales de salud.
-        Los dispositivos son herramientas de entrenamiento cerebral; no reemplazan diagnóstico médico ni tratamiento clínico.
+    <div class="mt-10 pt-6" style="border-top:1px solid rgba(0,0,0,0.07);">
+      <p class="text-[12px] text-[#565672] mb-2 max-w-[700px]" style="font-family:var(--font-body);">
+        <strong>Aviso legal:</strong> Contenido educativo dirigido exclusivamente a profesionales de salud.
+        Los equipos EEG comercializados son fabricados por BrainBit Inc. y no reemplazan diagnóstico médico ni tratamiento clínico.
       </p>
-      <p class="text-[12px] text-[#565672]" style="font-family: var(--font-body);">
-        © {year} neurofeedback.systems · Distribuidor Autorizado BrainBit
+      <p class="text-[12px] text-[#565672]" style="font-family:var(--font-body);">
+        © {year} Neurofeedback Systems. Todos los derechos reservados.
       </p>
     </div>
   </div>

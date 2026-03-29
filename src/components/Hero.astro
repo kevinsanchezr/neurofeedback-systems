@@ -2,89 +2,61 @@
 const affiliateUrl = import.meta.env.PUBLIC_AFFILIATE_URL_BASE;
 ---
 
-<section class="hero-mesh section-pad relative overflow-hidden" style="padding-top: 160px; padding-bottom: 140px;">
+<section class="hero-mesh relative overflow-hidden" style="padding-top: 120px; padding-bottom: 100px;">
   <!-- Decorative blobs -->
-  <div
-    aria-hidden="true"
-    style="position:absolute; top: -100px; right: -100px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,170,255,0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none;"
-  ></div>
-  <div
-    aria-hidden="true"
-    style="position:absolute; bottom: -80px; left: -80px; width: 480px; height: 480px; background: radial-gradient(circle, rgba(123,47,190,0.07) 0%, transparent 70%); border-radius: 50%; pointer-events: none;"
-  ></div>
+  <div aria-hidden="true" style="position:absolute; top:-100px; right:-100px; width:600px; height:600px; background:radial-gradient(circle, rgba(0,170,255,0.08) 0%, transparent 70%); border-radius:50%; pointer-events:none;"></div>
+  <div aria-hidden="true" style="position:absolute; bottom:-80px; left:-80px; width:480px; height:480px; background:radial-gradient(circle, rgba(123,47,190,0.07) 0%, transparent 70%); border-radius:50%; pointer-events:none;"></div>
 
   <div class="container relative">
     <div class="max-w-[780px]">
       <!-- Badge pill -->
-      <div class="reveal mb-6">
-        <span
-          class="chip"
-          style="background: rgba(0,170,255,0.07); border-color: rgba(0,170,255,0.25);"
-        >
-          <span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--gradient-brand); margin-right:8px; flex-shrink:0;"></span>
-          Distribuidor Oficial BrainBit · Soporte en Español
+      <div class="reveal mb-5">
+        <span class="chip" style="background:rgba(0,170,255,0.07);border-color:rgba(0,170,255,0.25);">
+          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gradient-brand);margin-right:8px;flex-shrink:0;"></span>
+          Soporte Clínico en Español · Equipos EEG Certificados
         </span>
       </div>
 
       <!-- Headline -->
-      <h1 class="reveal text-[56px] leading-[1.08] font-700 tracking-tight text-[#080810] mb-6"
-        style="font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 6vw, 68px);">
+      <h1 class="reveal leading-[1.08] font-700 tracking-tight text-[#080810] mb-5"
+        style="font-family:var(--font-display);font-weight:700;font-size:clamp(38px,5.5vw,64px);">
         Neurofeedback Clínico.<br />
         <span class="gradient-text">Tecnología que transforma</span><br />
         la práctica.
       </h1>
 
       <!-- Subheadline -->
-      <p class="reveal text-[18px] leading-relaxed text-[#565672] mb-10 max-w-[600px]"
-        style="font-family: var(--font-body); font-size: clamp(16px, 2vw, 19px);">
+      <p class="reveal leading-relaxed text-[#565672] mb-8 max-w-[580px]"
+        style="font-family:var(--font-body);font-size:clamp(16px,2vw,18px);">
         Dispositivos EEG y software de neurofeedback para profesionales de salud hispanohablantes.
-        Distribuidor autorizado BrainBit para Latinoamérica y España.
+        Equipos certificados CE y FCC con soporte clínico especializado.
       </p>
 
       <!-- CTAs -->
       <div class="reveal flex flex-wrap gap-4">
-        <a
-          href={affiliateUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+        <a href={affiliateUrl} target="_blank" rel="noopener noreferrer"
           class="btn-gradient inline-flex items-center gap-2 px-7 py-3.5 text-[15px]"
-          style="font-family: var(--font-display);"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="17" x2="12" y2="21"></line>
-          </svg>
+          style="font-family:var(--font-display);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           Explorar Dispositivos
         </a>
-        <a
-          href="/neurofeedback"
+        <a href="/neurofeedback"
           class="btn-outline-brand inline-flex items-center gap-2 px-7 py-3.5 text-[15px]"
-          style="font-family: var(--font-display);"
-        >
+          style="font-family:var(--font-display);">
           ¿Qué es el Neurofeedback?
         </a>
       </div>
     </div>
 
-    <!-- Hero device visual (glass card floating) -->
-    <div
-      class="reveal glass hidden lg:flex absolute right-0 top-1/2"
-      style="transform: translateY(-50%); width: 340px; padding: 32px; flex-direction:column; align-items:center; gap:16px;"
-      aria-hidden="true"
-    >
-      <!-- BrainBit device SVG placeholder -->
-      <div
-        style="width:200px; height:160px; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, rgba(0,170,255,0.08), rgba(123,47,190,0.08)); border-radius:16px;"
-      >
-        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-label="Dispositivo EEG BrainBit">
-          <!-- Simplified headband shape -->
+    <!-- Hero device visual -->
+    <div class="reveal glass hidden lg:flex absolute right-0 top-1/2"
+      style="transform:translateY(-50%);width:320px;padding:28px;flex-direction:column;align-items:center;gap:14px;"
+      aria-hidden="true">
+      <div style="width:190px;height:150px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(0,170,255,0.08),rgba(123,47,190,0.08));border-radius:16px;">
+        <svg width="76" height="76" viewBox="0 0 80 80" fill="none" aria-label="Dispositivo EEG">
           <ellipse cx="40" cy="35" rx="28" ry="22" stroke="url(#hg)" stroke-width="3" fill="none"/>
           <circle cx="20" cy="38" r="5" fill="url(#hg)" opacity="0.8"/>
           <circle cx="60" cy="38" r="5" fill="url(#hg)" opacity="0.8"/>
-          <circle cx="32" cy="18" r="4" fill="url(#hg)" opacity="0.6"/>
-          <circle cx="48" cy="18" r="4" fill="url(#hg)" opacity="0.6"/>
-          <!-- EEG signal line -->
           <path d="M14 55 L22 55 L26 45 L30 65 L34 50 L38 58 L42 50 L46 62 L50 48 L54 56 L58 55 L66 55"
             stroke="url(#hg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           <defs>
@@ -96,13 +68,12 @@ const affiliateUrl = import.meta.env.PUBLIC_AFFILIATE_URL_BASE;
         </svg>
       </div>
       <div class="text-center">
-        <p class="text-[13px] font-600 text-[#080810]" style="font-family: var(--font-display); font-weight: 600;">BrainBit Headband</p>
-        <p class="text-[12px] text-[#565672]">EEG 4 canales · CE & FCC</p>
+        <p class="text-[13px] font-600 text-[#080810]" style="font-family:var(--font-display);font-weight:600;">Headband EEG 4 canales</p>
+        <p class="text-[12px] text-[#565672]">Certificado CE & FCC</p>
       </div>
-      <!-- Mini signal dots -->
       <div class="flex gap-2">
         {[1,2,3,4].map((ch) => (
-          <div style={`width:28px; height:28px; border-radius:8px; background: linear-gradient(135deg, rgba(0,170,255,${0.1 + ch*0.05}), rgba(123,47,190,${0.1 + ch*0.04})); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#565672;`}>
+          <div style={`width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,rgba(0,170,255,${0.1+ch*0.05}),rgba(123,47,190,${0.1+ch*0.04}));display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:#565672;`}>
             CH{ch}
           </div>
         ))}
